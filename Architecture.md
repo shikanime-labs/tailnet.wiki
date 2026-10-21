@@ -4,17 +4,17 @@
 
 ## Structure
 
-- `policy.hujson` — tailnet ACL: `tagOwners`, `acls`, `ssh`, `tests` (387
-  lines at last audit)
-- `flake.nix` — devenv shell; the `Tailnet` workflow and `.gitignore` are
-  generated from the flake on shell entry — edit the flake, not the generated
+- `policy.hujson` — tailnet ACL: `tagOwners`, `acls`, `ssh`, `tests`.
+  The file was 387 lines at the last audit.
+- `flake.nix` — devenv shell. The `Tailnet` workflow and `.gitignore` are
+  generated from the flake on shell entry. Edit the flake, not the generated
   files
 
-## Deployment flow
+## Deployment Flow
 
-- Pull request: `gitops-acl-action` runs the policy `tests` against control
-  (`test` job only, never `apply`)
+- Pull request: `gitops-acl-action` runs the policy `tests` against control.
+  The job runs `test` only and never runs `apply`
 - Push to `main`: `apply` overwrites the live ACL unconditionally
-- Auth: workload identity federation (`id-token: write` + repository
-  variables `TAILSCALE_TAILNET`, `TAILSCALE_OAUTH_CLIENT_ID`,
-  `TAILSCALE_AUDIENCE`)
+- Auth: workload identity federation. The workflow uses `id-token: write`
+  and the repository variables `TAILSCALE_TAILNET`,
+  `TAILSCALE_OAUTH_CLIENT_ID`, `TAILSCALE_AUDIENCE`

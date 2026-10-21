@@ -3,10 +3,10 @@
 # Tailnet
 
 GitOps source of truth for the `taila659a.ts.net` tailnet policy file.
-`policy.hujson` holds the ACL (tag owners, grants, SSH rules, policy tests);
-CI tests it on pull requests and applies it to Tailscale on push to `main`
-via `tailscale/gitops-acl-action` with workload identity federation — no
-long-lived API key or OAuth secret stored in GitHub.
+`policy.hujson` holds the ACL: tag owners, grants, SSH rules, and policy
+tests. CI tests the file on pull requests and applies it to Tailscale on
+push to `main` via `tailscale/gitops-acl-action` with workload identity
+federation. No long-lived API key or OAuth secret is stored in GitHub.
 
 ## Pages
 
