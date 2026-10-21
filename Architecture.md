@@ -9,9 +9,6 @@
 - `flake.nix` — devenv shell; the `Tailnet` workflow and `.gitignore` are
   generated from the flake on shell entry — edit the flake, not the generated
   files
-- `docs/` — internal ops docs, including
-  [Network Boundaries](Network-Boundaries), the human-readable map of every
-  grant, SSH rule, and deny test with line citations into the policy
 
 ## Deployment flow
 

@@ -12,4 +12,4 @@ long-lived API key or OAuth secret stored in GitHub.
 
 - [Architecture](Architecture) — repository structure and deployment flow
 - [Operations](Operations) — bootstrap, day-to-day edits, and pitfalls
-- [Network Boundaries](Network-Boundaries) — the enforced grant map (mirrors the in-repo doc)
+- [Network Boundaries](Network-Boundaries) — every enforced grant, SSH rule, and deny test with line citations into the policy
