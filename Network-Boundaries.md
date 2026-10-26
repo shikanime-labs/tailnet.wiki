@@ -141,7 +141,7 @@ those public nodes, so the tailnet path to them stays usable.
 | id            | src                                     | dst              | users         | action | line |
 | ------------- | --------------------------------------- | ---------------- | ------------- | ------ | ---- |
 | `ssh-admin`   | `[autogroup:it-admin, tag:workstation]` | `tag:machine`    | nonroot, root | accept | 285  |
-| `ssh-builder` | `[autogroup:member, tag:machine]`       | `tag:machine`    | builder       | accept | 291  |
+| `ssh-builder` | `[autogroup:it-admin, tag:machine]`     | `tag:server`     | builder       | accept | 219  |
 | `ssh-self`    | `autogroup:member`                      | `autogroup:self` | nonroot       | check  | 297  |
 
 ### autoApprovers
