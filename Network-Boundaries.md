@@ -135,6 +135,17 @@ those public nodes, so the tailnet path to them stays usable.
 - `machine-machine-ssh` — `tag:machine` → `tag:machine:22`. line 215.
 - `pod-mesh` — `[tag:k8s-node, 10.244.0.0/16, fd00::/108]` → same, ports `*`.
   line 239.
+- `k8s-egress-web` — `tag:egress` → the per-service web tags, `tag:web`
+  `:443`. line 185. Rationale: tailscale-operator egress proxies carry
+  cluster pod traffic out to tailnet services (manifests milestone
+  *Tailscale-native cluster egress*), so they must reach the app proxies the
+  pods dial.
+- `k8s-egress-dns` — `tag:egress` → `tag:blocky:53`. line 190. Rationale:
+  blocky is the tailnet resolver, so egress proxies must reach it on 53 as
+  well. `tag:egress` is owned by `tag:k8s-operator`, which mints the
+  ProxyGroup devices. Tests (lines 453-460) pin the allow set and deny the
+  pivot paths a compromised egress proxy might try: `tag:machine:22`,
+  `tag:k8s-operator:443`, `tag:workstation:9900`, `tag:authelia:9091`.
 
 ### SSH
 
