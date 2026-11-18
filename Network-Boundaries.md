@@ -129,6 +129,13 @@ those public nodes, so the tailnet path to them stays usable.
   config consumes exactly these services. The `profiles/base.nix` module
   fetches the flake from forgejo and remote-writes to metrics and logs. The
   hosts are not clients of the media, mirror, memory, or funnel services.
+- `machine-automata` — `tag:machine` → `tag:automata:443`. line 104.
+  Rationale: the fleet hosts dial the Automata gateway on 443 for A2A only.
+  The same change dropped `tag:machine` from the admin/workstation media-tier
+  grant: the arr stack and syncthing stay with the humans who watch them. A
+  test (lines 458-473) pins the fleet to `tag:automata:443` and denies
+  `tag:bazarr`, `tag:lidarr`, `tag:maintainerr`, `tag:metatube`,
+  `tag:prowlarr`, `tag:whisparr` and `tag:syncthing` on 443.
 - `automata-inference` — `tag:automata` → `tag:inference:443`. line 200.
 - `automata-automata` — `tag:automata` → `tag:automata:8642` and `:9900`.
   lines 205, 210.
@@ -143,7 +150,7 @@ those public nodes, so the tailnet path to them stays usable.
 - `k8s-egress-dns` — `tag:egress` → `tag:blocky:53`. line 190. Rationale:
   blocky is the tailnet resolver, so egress proxies must reach it on 53 as
   well. `tag:egress` is owned by `tag:k8s-operator`, which mints the
-  ProxyGroup devices. Tests (lines 453-460) pin the allow set and deny the
+  ProxyGroup devices. Tests (lines 474-482) pin the allow set and deny the
   pivot paths a compromised egress proxy might try: `tag:machine:22`,
   `tag:k8s-operator:443`, `tag:workstation:9900`, `tag:authelia:9091`.
 
