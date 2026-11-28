@@ -119,11 +119,14 @@ those public nodes, so the tailnet path to them stays usable.
   The `profiles/ai.nix` module builds its providers on
   `inference.i.shikanime.studio`. The traffic was confirmed live from ashira
   and kushira.
-- `automata-services` — `tag:automata` → `tag:honcho`, `tag:matrix`, `tag:web`
-  `:443`. line 235. Rationale: honcho is the memory store for the Automata
-  agents, and the matrix homeserver is where they coordinate. `tag:web` covers
-  the public Funnel nodes `matrix` and `copyparty`. Those nodes are the
-  hostnames that the agents dial, for example `matrix.taila659a.ts.net`.
+- `automata-services` — `tag:automata` → `tag:honcho`, `tag:inference`,
+  `tag:matrix`, `tag:vaultwarden`, `tag:web` `:443`. line 149. Rationale: honcho
+  is the memory store for the Automata agents, and the matrix homeserver is
+  where they coordinate. `tag:web` covers the public Funnel nodes `matrix` and
+  `copyparty`. Those nodes are the hostnames that the agents dial, for example
+  `matrix.taila659a.ts.net`. `tag:inference` is the model gateway the agents
+  call. `tag:vaultwarden` was added in #80: the Hermes vault backend on
+  automata uses the cluster Vaultwarden as its Bitwarden store.
 - `machine-web` — `tag:machine` → `tag:forgejo`, `tag:victoria-logs`,
   `tag:victoria-metrics` `:443`. line 225. Rationale: the fleet hosts' own
   config consumes exactly these services. The `profiles/base.nix` module
