@@ -102,7 +102,7 @@ those public nodes, so the tailnet path to them stays usable.
 | id                   | dst                                                   | ports       | line |
 | -------------------- | ----------------------------------------------------- | ----------- | ---- |
 | `m-internet`         | `autogroup:internet` (src also `tag:machine`)         | *           | 74   |
-| `m-web`              | `tag:inference`, every per-service web tag, `tag:web` | 80, 443     | 94   |
+| `m-web`              | `tag:inference`, every per-service web tag incl. `tag:blocky`, `tag:web` | 80, 443     | 94   |
 | `m-bittorrent`       | `tag:bittorrent`                                      | 6881        | 114  |
 | `m-ftp`              | `tag:ftp`                                             | 21, 990, 12000-12099 | 119 |
 | `m-ftp-22`           | `tag:ftp`,`tag:git`,`tag:ssh`                         | 22          | 124  |
@@ -114,8 +114,10 @@ those public nodes, so the tailnet path to them stays usable.
 `m-web` enumerates the per-service tags explicitly: `inference`, `web`,
 `authelia`, `copyparty`, `forgejo`, `honcho`, `immich`, `jellyfin`,
 `llama-cpp`, `lldap`, `longhorn`, `matrix`, `qbittorrent`, `radarr`, `seerr`,
-`sonarr`, `vaultwarden`, `victoria-logs`, `victoria-metrics`. Syncthing is no
-longer on this list — it moved to the Restricted Tier above.
+`sonarr`, `vaultwarden`, `victoria-logs`, `victoria-metrics`, `blocky`.
+`tag:blocky` joined the list so members can reach the DNS resolver over HTTPS
+(DoH on 443). Syncthing is no longer on this list — it moved to the Restricted
+Tier above.
 
 ### Service-to-Service Grants
 
