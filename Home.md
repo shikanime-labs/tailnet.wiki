@@ -12,4 +12,4 @@ federation. No long-lived API key or OAuth secret is stored in GitHub.
 
 - [Architecture](Architecture) — repository structure and deployment flow
 - [Operations](Operations) — bootstrap, day-to-day edits, and pitfalls
-- [Network Boundaries](Network-Boundaries) — every enforced grant, SSH rule, and deny test with line citations into the policy
+- [Network Boundaries](Network-Boundaries) — trust-model summary; the full grant/test map with line citations lives in [`docs/Network-Boundaries.md`](https://github.com/shikanime-labs/tailnet/blob/main/docs/Network-Boundaries.md)
